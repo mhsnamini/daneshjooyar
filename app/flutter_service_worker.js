@@ -122,3 +122,22 @@ self.addEventListener('fetch', (event) => {
     })(),
   );
 });
+
+// Reminders and alarms are shown through `registration.showNotification`, so
+// tapping one must bring the installed app forward instead of opening a second
+// window at the site root.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({
+        type: 'window',
+        includeUncontrolled: true,
+      });
+      for (const client of windows) {
+        if ('focus' in client) return client.focus();
+      }
+      return self.clients.openWindow(scopeUrl('index.html'));
+    })(),
+  );
+});
