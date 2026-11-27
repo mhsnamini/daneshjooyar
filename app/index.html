@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/daneshjooyar/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="دانشجویار - دانشجو؛ همراه هوشمند زندگی تحصیلی. چارت آموزشی، برنامه هفتگی، نمرات، حضور و غیاب، تقویم شمسی و همه ابزارهای دانشجو در یک برنامه آفلاین.">
+  <meta name="theme-color" content="#0D47A1">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="دانشجویار - دانشجو">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>دانشجویار - دانشجو</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(135deg, #1E88E5 0%, #1565C0 52%, #0D47A1 100%);
+    }
+  </style>
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Flutter 3.47 writes `flutter_service_worker.js` but never registers it, so
+    // the app would never work offline. The release build replaces that file
+    // with `web/pwa-sw.js` and writes `pwa-assets.json` (version + file list);
+    // registering it makes the whole bundle available without a network.
+    // Missing `pwa-assets.json` means a `flutter run` dev build, so skip it.
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var host = location.hostname;
+      if (location.protocol !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+      window.addEventListener('load', function () {
+        fetch('pwa-assets.json', { method: 'HEAD' })
+          .then(function (response) {
+            if (!response.ok) return;
+            return navigator.serviceWorker.register('flutter_service_worker.js', { scope: './' });
+          })
+          .catch(function (error) {
+            console.warn('Offline mode unavailable:', error);
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

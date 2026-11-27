@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دانشجویار — همراه هوشمند زندگی تحصیلی</title>
+<meta name="description" content="دانشجویار، همراه هوشمند زندگی تحصیلی دانشجو: چارت آموزشی، برنامه هفتگی، نمرات و معدل، حضور و غیاب، تمرین و امتحان، تقویم شمسی و پشتیبان‌گیری — کاملاً آفلاین و روی گوشی خودتان.">
+<meta name="theme-color" content="#0B1229">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دانشجویار — همراه هوشمند زندگی تحصیلی">
+<meta property="og:description" content="دانلود نسخه اندروید و نصب نسخه وب روی آیفون و اندروید؛ همه داده‌ها روی دستگاه خودتان می‌ماند.">
+<meta property="og:image" content="assets/preview.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<style>
+  :root{
+    --navy:#070B18;
+    --navy-2:#0B1229;
+    --navy-3:#101a38;
+    --blue:#1E88E5;
+    --blue-2:#1565C0;
+    --blue-3:#0D47A1;
+    --teal:#00C2A8;
+    --brass:#E9B949;
+    --ink:#EAF0FF;
+    --ink-dim:#A7B4D0;
+    --line:rgba(255,255,255,.09);
+    --card:rgba(255,255,255,.045);
+    --radius:22px;
+    --shadow:0 24px 70px -30px rgba(0,0,0,.9);
+    --font:"Vazirmatn","IRANYekan","IRANYekanX","Segoe UI",Tahoma,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+  body{
+    margin:0;
+    font-family:var(--font);
+    background:var(--navy);
+    color:var(--ink);
+    line-height:1.85;
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+
+  /* ---------- animated background ---------- */
+  .sky{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+      radial-gradient(1200px 700px at 80% -10%,rgba(30,136,229,.20),transparent 60%),
+      radial-gradient(900px 600px at 10% 10%,rgba(0,194,168,.13),transparent 60%),
+      linear-gradient(180deg,#070B18 0%,#080D1F 40%,#060A15 100%);}
+  .sky::after{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+  .blob.b1{width:46vw;height:46vw;background:#1565C0;top:-14vw;right:-8vw}
+  .blob.b2{width:38vw;height:38vw;background:#00C2A8;bottom:6vh;left:-10vw;animation-delay:-7s;opacity:.32}
+  .blob.b3{width:30vw;height:30vw;background:#7B4BFF;top:38vh;right:22vw;animation-delay:-13s;opacity:.22}
+  @keyframes drift{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(-3vw,4vh,0) scale(1.12)}
+    100%{transform:translate3d(3vw,-3vh,0) scale(.96)}
+  }
+
+  /* ---------- scroll progress ---------- */
+  .progress{position:fixed;inset-inline:0;top:0;height:3px;z-index:60;background:transparent}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue),var(--brass));box-shadow:0 0 18px rgba(30,136,229,.8)}
+
+  /* ---------- nav ---------- */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,24,.55);border-bottom:1px solid transparent;transition:.35s}
+  header.nav.solid{background:rgba(7,11,24,.86);border-bottom-color:var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.2px}
+  .brand img{width:40px;height:40px;border-radius:12px;box-shadow:0 8px 24px -8px rgba(30,136,229,.9)}
+  .brand b{font-size:1.06rem}
+  .brand span{display:block;font-size:.72rem;color:var(--ink-dim);font-weight:500;line-height:1.2}
+  .nav-links{display:flex;gap:6px;margin-inline-start:auto;align-items:center}
+  .nav-links a{padding:9px 13px;border-radius:11px;color:var(--ink-dim);font-size:.9rem;font-weight:600;transition:.2s}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-cta{display:flex;gap:10px;align-items:center;margin-inline-start:auto}
+  @media (max-width:900px){.nav-links{display:none}}
+  @media (max-width:760px){
+    .nav-in{height:62px;gap:10px}
+    .brand img{width:34px;height:34px;border-radius:10px}
+    .brand b{font-size:1rem}
+    .brand > span > span{display:none}
+    .nav-cta .btn-ghost{display:none}
+    .nav-cta .btn{padding:9px 13px;font-size:.8rem;border-radius:10px}
+  }
+  @media (max-width:380px){
+    .nav-cta .btn .ico{display:none}
+    .nav-cta .btn{padding:9px 11px;font-size:.76rem}
+  }
+
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;
+       font-family:inherit;font-weight:800;font-size:.98rem;padding:14px 24px;border-radius:14px;overflow:hidden;
+       transition:transform .22s,box-shadow .22s,background .22s;will-change:transform}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-primary{color:#04122B;background:linear-gradient(135deg,#5FD8FF 0%,#1E88E5 45%,#00C2A8 100%);box-shadow:0 16px 40px -16px rgba(30,136,229,.95)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 52px -18px rgba(30,136,229,1)}
+  .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+       transform:translateX(-130%);transition:transform .7s}
+  .btn-primary:hover::after{transform:translateX(130%)}
+  .btn-ghost{color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .btn-ghost:hover{background:rgba(255,255,255,.11);transform:translateY(-2px)}
+  .btn-sm{padding:10px 16px;font-size:.86rem;border-radius:11px}
+  .btn .ico{width:19px;height:19px;flex:0 0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(40px,7vw,92px) 0 clamp(46px,7vw,90px)}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,60px);align-items:center}
+  @media (max-width:920px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(0,194,168,.35);
+        background:rgba(0,194,168,.09);color:#7CF3E1;font-size:.78rem;font-weight:700;letter-spacing:.2px}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(0,194,168,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(0,194,168,0)}100%{box-shadow:0 0 0 0 rgba(0,194,168,0)}}
+
+  h1{margin:18px 0 0;font-size:clamp(2.05rem,4vw,3.35rem);line-height:1.24;letter-spacing:-1.5px;font-weight:900}
+  @media (max-width:620px){
+    h1{font-size:clamp(1.5rem,6.4vw,2.2rem);line-height:1.34;letter-spacing:-.3px;margin-top:14px}
+    .hero{padding-top:clamp(28px,6vw,52px)}
+    .hero-grid{gap:34px}
+    .lead{font-size:.97rem}
+    .meta{gap:12px 18px;font-size:.78rem}
+  }
+  .grad{background:linear-gradient(100deg,#8FD8FF 0%,#1E88E5 38%,#00C2A8 66%,#E9B949 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% auto;animation:sheen 9s linear infinite}
+  @keyframes sheen{to{background-position:220% center}}
+  .lead{margin:16px 0 0;color:var(--ink-dim);font-size:clamp(.98rem,1.6vw,1.1rem);max-width:46ch;text-wrap:pretty}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:.82rem}
+  .meta b{color:var(--ink);font-size:.9rem;display:block;font-weight:800}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;backdrop-filter:blur(6px)}
+  .stat b{display:block;font-size:1.35rem;font-weight:900;background:linear-gradient(180deg,#fff,#9CC7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:.72rem;color:var(--ink-dim)}
+
+  /* phone */
+  .stage{position:relative;display:grid;place-items:center;perspective:1200px}
+  .ring{position:absolute;width:min(560px,86vw);aspect-ratio:1;border-radius:50%;
+        background:conic-gradient(from 0deg,rgba(30,136,229,.55),rgba(0,194,168,.35),rgba(233,185,73,.4),rgba(30,136,229,.55));
+        filter:blur(46px);opacity:.5;animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .phone{position:relative;width:min(298px,72vw);aspect-ratio:9/19.2;border-radius:44px;padding:11px;
+         background:linear-gradient(160deg,#26314f,#0b1022 55%,#1b2544);
+         box-shadow:0 40px 90px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.06);
+         transform-style:preserve-3d;transition:transform .18s ease-out;animation:float 7s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0A1128;
+          box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  .screen img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:86px;height:22px;border-radius:0 0 14px 14px;background:#05070F;z-index:2}
+  .glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,transparent 32%,transparent 68%,rgba(255,255,255,.08) 100%);
+         pointer-events:none;border-radius:34px}
+  .badge-float{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;font-size:.76rem;font-weight:800;
+        background:rgba(11,18,41,.82);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:var(--shadow);animation:float 6s ease-in-out infinite}
+  .bf-1{top:9%;right:-6%;animation-delay:-2s;color:#9CF5E6}
+  .bf-2{bottom:13%;left:-8%;animation-delay:-4s;color:#FFD98A}
+  @media (max-width:920px){.bf-1{right:2%}.bf-2{left:2%}}
+  @media (max-width:680px){.badge-float{display:none}}
+
+  /* ---------- sections ---------- */
+  section{position:relative;padding:clamp(52px,7vw,88px) 0;scroll-margin-top:80px}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:#7FB3FF;font-weight:800;font-size:.8rem;letter-spacing:.6px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--teal),transparent)}
+  h2{margin:10px 0 12px;font-size:clamp(1.5rem,3.4vw,2.18rem);line-height:1.35;font-weight:900;letter-spacing:-.4px}
+  .sub{color:var(--ink-dim);max-width:62ch;margin:0;text-wrap:pretty}
+
+  .grid{display:grid;gap:16px;margin-top:34px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.g3,.g2{grid-template-columns:1fr}}
+
+  .card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+        border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;overflow:hidden;transition:transform .3s,border-color .3s,background .3s}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 100% 0%,rgba(30,136,229,.18),transparent 70%);opacity:0;transition:opacity .35s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(126,179,255,.34);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025))}
+  .card:hover::before{opacity:1}
+  .card h3{margin:14px 0 6px;font-size:1rem;font-weight:800}
+  .card p{margin:0;color:var(--ink-dim);font-size:.87rem;line-height:1.8}
+  .ico-box{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+      background:linear-gradient(150deg,rgba(30,136,229,.28),rgba(0,194,168,.16));border:1px solid rgba(126,179,255,.26);color:#8FD8FF}
+  .ico-box svg{width:22px;height:22px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.06s}.d2{transition-delay:.13s}.d3{transition-delay:.2s}
+
+  /* download */
+  .dl-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:34px}
+  @media (max-width:860px){.dl-wrap{grid-template-columns:1fr}}
+  .dl-card{position:relative;border-radius:26px;padding:28px;border:1px solid rgba(126,179,255,.28);
+      background:linear-gradient(155deg,rgba(30,136,229,.20),rgba(0,194,168,.08) 45%,rgba(255,255,255,.03));overflow:hidden}
+  .dl-card::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,168,.35),transparent 70%);
+      top:-90px;left:-70px;filter:blur(20px)}
+  .dl-head{display:flex;align-items:center;gap:14px}
+  .dl-head img{width:58px;height:58px;border-radius:16px;box-shadow:0 14px 34px -14px rgba(30,136,229,1)}
+  .dl-head b{display:block;font-size:1.12rem}
+  .dl-head span{color:var(--ink-dim);font-size:.82rem}
+  .dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+  .tag{font-size:.74rem;font-weight:700;color:#BFD4FF;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .hash{margin-top:20px;font-size:.7rem;color:#7D8DB0;word-break:break-all;line-height:1.7;direction:ltr;text-align:left;
+      background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-family:ui-monospace,Consolas,monospace}
+  .hash b{color:#9CF5E6;display:block;margin-bottom:4px;font-family:var(--font);direction:rtl;text-align:right;font-size:.74rem}
+
+  .side{display:grid;gap:14px;align-content:start}
+  .mini{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .mini svg{width:20px;height:20px;color:#7CF3E1;flex:0 0 auto;margin-top:4px}
+  .mini b{display:block;font-size:.9rem}
+  .mini span{font-size:.8rem;color:var(--ink-dim)}
+
+  /* steps / tabs */
+  .tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:14px;margin-top:26px;max-width:100%}
+  .tab{border:0;background:transparent;color:var(--ink-dim);font-family:inherit;font-weight:800;font-size:.88rem;padding:10px 18px;border-radius:10px;cursor:pointer;transition:.25s}
+  @media (max-width:620px){
+    .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;width:100%}
+    .tab{padding:9px 3px;font-size:.7rem;text-align:center;white-space:nowrap}
+    .hero-actions{gap:10px}
+    .hero-actions .btn{flex:1 1 100%}
+    .dl-card{padding:20px}
+    .dl-head img{width:48px;height:48px;border-radius:13px}
+    .dl-head b{font-size:1rem}
+    .dl-actions .btn{flex:1 1 auto}
+    .step{grid-template-columns:38px 1fr;gap:13px;padding:15px}
+    .step .n{width:38px;height:38px;border-radius:11px;font-size:.9rem}
+    .cta{border-radius:22px}
+    .hash{font-size:.66rem}
+  }
+  .tab.on{color:#04122B;background:linear-gradient(135deg,#8FD8FF,#1E88E5)}
+  .steps{display:grid;gap:14px;margin-top:26px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:18px;border-radius:18px;
+      background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line)}
+  .step .n{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-weight:900;color:#04122B;
+      background:linear-gradient(140deg,#8FD8FF,#00C2A8);box-shadow:0 10px 24px -12px rgba(0,194,168,.9)}
+  .step b{display:block;font-size:.96rem}
+  .step p{margin:3px 0 0;color:var(--ink-dim);font-size:.85rem}
+  .step code{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:.8rem;color:#9CF5E6;direction:ltr;display:inline-block}
+  .panel{display:none}
+  .panel.on{display:block;animation:fadeUp .45s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;margin-top:12px;overflow:hidden;transition:border-color .3s}
+  details[open]{border-color:rgba(126,179,255,.34);background:rgba(255,255,255,.06)}
+  summary{cursor:pointer;padding:17px 20px;font-weight:800;font-size:.94rem;list-style:none;display:flex;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-inline-start:auto;font-size:1.25rem;color:#7FB3FF;transition:transform .3s}
+  details[open] summary::after{content:"−";transform:rotate(180deg)}
+  details p{margin:0;padding:0 20px 18px;color:var(--ink-dim);font-size:.87rem}
+
+  /* cta */
+  .cta{position:relative;overflow:hidden;border-radius:30px;padding:clamp(30px,5vw,56px);text-align:center;
+      background:linear-gradient(150deg,rgba(30,136,229,.28),rgba(0,194,168,.14) 55%,rgba(233,185,73,.12));
+      border:1px solid rgba(126,179,255,.3);box-shadow:var(--shadow)}
+  .cta h2{margin-top:0}
+  .cta .hero-actions{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--ink-dim);font-size:.82rem}
+  .foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:16px}
+  .foot a:hover{color:#8FD8FF}
+  .to-top{position:fixed;inset-inline-end:18px;bottom:18px;z-index:45;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+      background:rgba(11,18,41,.9);border:1px solid var(--line);color:#BFD4FF;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(8px)}
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{transform:translateY(-3px);border-color:rgba(126,179,255,.4)}
+</style>
+</head>
+<body>
+
+<div class="sky"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="progress"><i id="bar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <img src="assets/icon-192.png" alt="نشان دانشجویار">
+      <span><b>دانشجویار</b><span>همراه هوشمند زندگی تحصیلی</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">امکانات</a>
+      <a href="#download">دانلود</a>
+      <a href="#install">نصب</a>
+      <a href="#usage">شروع سریع</a>
+      <a href="#faq">پرسش‌ها</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="app/" data-web>نسخه وب</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/mhsnamini/daneshjooyar/releases/latest/download/DaneshjooYar-Student.apk">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
+        دانلود اندروید
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i> نسخه ۳.۱ — انتشار عمومی</span>
+        <h1>همه‌ی زندگی تحصیلی‌ات،
+<br>
+<span class="grad">در یک اپلیکیشن آرام و دقیق</span></h1>
+        <p class="lead">
+          چارت آموزشی، برنامه هفتگی، نمرات و معدل، حضور و غیاب، تمرین و امتحان، تقویم شمسی و
+          پشتیبان‌گیری — همه فارسی، راست‌به‌چپ و <b>کاملاً آفلاین</b>. هیچ حسابی لازم نیست و
+          داده‌هایت از گوشی خودت بیرون نمی‌رود.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/mhsnamini/daneshjooyar/releases/latest/download/DaneshjooYar-Student.apk">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
+            دانلود APK اندروید
+          </a>
+          <a class="btn btn-ghost" href="app/" data-web>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg>
+            نسخه وب برای آیفون
+          </a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b data-count="100" data-suffix="٪">۰٪</b><span>آفلاین</span></div>
+          <div class="stat"><b data-count="14">۰</b><span>رقم شماره دانشجویی</span></div>
+          <div class="stat"><b data-count="8">۰</b><span>چارت آموزشی آماده</span></div>
+          <div class="stat"><b data-count="251">۰</b><span>تست سبز</span></div>
+        </div>
+        <div class="meta">
+          <div><b>۷۳ مگابایت</b>حجم نسخه اندروید</div>
+          <div><b>اندروید ۷ به بالا</b>بدون نیاز به روت</div>
+          <div><b>آیفون و اندروید</b>نسخه وب قابل نصب</div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <span class="ring"></span>
+        <div class="phone" id="phone">
+          <div class="screen">
+            <span class="notch"></span>
+            <img src="assets/preview.png" alt="نمای برنامه دانشجویار" loading="eager">
+            <span class="glare"></span>
+          </div>
+        </div>
+        <div class="badge-float bf-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>
+          بدون نیاز به اینترنت
+        </div>
+        <div class="badge-float bf-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          داده‌ها روی گوشی خودت
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">امکانات</span>
+        <h2>هر چیزی که یک دانشجو در طول ترم لازم دارد</h2>
+        <p class="sub">طراحی‌شده برای واقعیت ترم‌های ایرانی: چارت‌های پیوسته و ناپیوسته، هفته فرد و زوج،
+          پیش‌نیاز و هم‌نیاز، و اعداد فارسی در همه‌جا.</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card reveal d1">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/></svg></div>
+          <h3>چارت آموزشی و پیش‌نیازها</h3>
+          <p>درخت دروس با قواعد پیش‌نیاز و هم‌نیاز؛ می‌بینی هر درس چه چیزی لازم دارد و چه چیزی را باز می‌کند.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v4M17 3v4"/><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 11h18"/></svg></div>
+          <h3>برنامه هفتگی هوشمند</h3>
+          <p>جلسات با روز، ساعت، مکان و استاد؛ تشخیص تداخل کلاس‌ها و پشتیبانی از هفته‌های فرد و زوج.</p>
+        </article>
+        <article class="card reveal d3">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></div>
+          <h3>نمرات، معدل و روند</h3>
+          <p>نمره هر درس، معدل ترم و معدل کل با تاریخچه تغییرات و نمودار روند تحصیلی.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg></div>
+          <h3>حضور و غیاب با هشدار</h3>
+          <p>ثبت جلسه‌به‌جلسه و هشدار پیش از رسیدن به سقف مجاز غیبت، برای هر درس جداگانه.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
+          <h3>تمرین، پروژه و امتحان</h3>
+          <p>فهرست کارهای هر درس با مهلت شمسی، اولویت و یادآور؛ همیشه بدانی بعدی چیست.</p>
+        </article>
+        <article class="card reveal d3">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 10v3l2 2M9 2h6"/></svg></div>
+          <h3>برنامه مطالعه و تمرکز</h3>
+          <p>جلسه‌های مطالعه زمان‌بندی‌شده با پیشرفت روزانه، تا درس خواندن به برنامه‌ی قابل اجرا تبدیل شود.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>تقویم شمسی دقیق</h3>
+          <p>همه تاریخ‌ها جلالی، اعداد فارسی و هفته‌های ترم دقیقاً همان‌طور که در دانشگاه می‌شنوی.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 7v6c0 4 3.4 6.7 8 8 4.6-1.3 8-4 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>قفل PIN و حریم خصوصی</h3>
+          <p>قفل محلی با هش نمک‌دار و قفل خودکار؛ هیچ داده‌ای به سرور فرستاده نمی‌شود.</p>
+        </article>
+        <article class="card reveal d3">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg></div>
+          <h3>پشتیبان‌گیری و کارنامه PDF</h3>
+          <p>پشتیبان JSON با اعتبارسنجی کامل پیش از بازیابی، و خروجی PDF کارنامه با فارسی صحیح.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <h3>آموزش تعاملی ۱۸ گامی</h3>
+          <p>در اولین اجرا، روی صفحه‌های واقعی راهنمایی می‌شوی؛ هر وقت خواستی از تنظیمات دوباره اجرا کن.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">دانلود</span>
+        <h2>نسخه اندروید را دانلود کن</h2>
+        <p class="sub">یک فایل APK مستقل، بدون فروشگاه اپ و بدون ثبت‌نام. برای آیفون از نسخه وب استفاده کن؛
+          هر دو از یک کد ساخته شده‌اند و داده‌ها محلی می‌مانند.</p>
+      </div>
+
+      <div class="dl-wrap">
+        <div class="dl-card reveal">
+          <div class="dl-head">
+            <img src="assets/icon-192.png" alt="">
+            <div>
+              <b>دانشجویار - دانشجو</b>
+              <span>نسخه ۳.۱.۰ • بیلد خودکار GitHub Actions</span>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <span class="tag">اندروید ۷+</span>
+            <span class="tag">۷۳ مگابایت</span>
+            <span class="tag">arm64 + armv7</span>
+            <span class="tag">امضاشده</span>
+            <span class="tag">بدون تبلیغ</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="https://github.com/mhsnamini/daneshjooyar/releases/latest/download/DaneshjooYar-Student.apk">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
+              دانلود مستقیم APK
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/mhsnamini/daneshjooyar/releases">
+              صفحه ریلیزها
+            </a>
+          </div>
+          <div class="hash">
+            <b>اثر انگشت SHA-256 فایل</b>
+            <span id="sha">در حال بارگذاری…</span>
+          </div>
+        </div>
+
+        <div class="side reveal d1">
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <div><b>چرا اندروید هشدار می‌دهد؟</b><span>چون فایل از فروشگاه رسمی نیست. کد کامل است و در ریپوی خصوصی نگه‌داری می‌شود؛ امضای APK با کلید انتشار انجام شده.</span></div>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg>
+            <div><b>به‌روزرسانی چطور است؟</b><span>نسخه جدید روی قبلی نصب می‌شود و داده‌ها حفظ می‌شوند؛ فقط اگر APK با کلید دیگری امضا شده باشد باید حذف و نصب کنی.</span></div>
+          </div>
+          <div class="mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg>
+            <div><b>آیفون؟ نسخه وب</b><span>همان برنامه در مرورگر Safari اجرا و روی صفحه اصلی نصب می‌شود؛ بعد از اولین باز شدن، آفلاین هم کار می‌کند.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">نصب</span>
+        <h2>در سه دقیقه نصب کن</h2>
+        <p class="sub">روش نصب روی اندروید و آیفون متفاوت است؛ مسیر خودت را انتخاب کن.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-tab="android" role="tab" aria-selected="true">اندروید (APK)</button>
+          <button class="tab" data-tab="ios" role="tab" aria-selected="false">آیفون / آیپد (وب)</button>
+          <button class="tab" data-tab="androidweb" role="tab" aria-selected="false">اندروید (وب)</button>
+        </div>
+      </div>
+
+      <div class="panel on" id="panel-android">
+        <div class="steps">
+          <div class="step"><div class="n">۱</div><div><b>فایل APK را دانلود کن</b><p>روی دکمه «دانلود مستقیم APK» بزن؛ فایل <code>DaneshjooYar-Student.apk</code> در پوشه Downloads ذخیره می‌شود.</p></div></div>
+          <div class="step"><div class="n">۲</div><div><b>فایل را باز کن</b><p>از اعلان دانلود یا از برنامه Files روی فایل بزن. اندروید می‌پرسد «نصب از این منبع مجاز نیست».</p></div></div>
+          <div class="step"><div class="n">۳</div><div><b>اجازه نصب بده</b><p>Settings → Install unknown apps → مرورگری که دانلود کردی → Allow. اگر Play Protect هشدار داد، «Install anyway» را بزن.</p></div></div>
+          <div class="step"><div class="n">۴</div><div><b>نصب و اجرا</b><p>Install → Open. اولین اجرا آموزش ۱۸ گامی را نشان می‌دهد و بعد چارت آموزشی‌ات را انتخاب می‌کنی.</p></div></div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-ios">
+        <div class="steps">
+          <div class="step"><div class="n">۱</div><div><b>با Safari باز کن</b><p>نشانی <a href="app/" data-web style="color:#8FD8FF">نسخه وب</a> را در <b>Safari</b> باز کن. (کروم و فایرفاکس در iOS امکان نصب روی صفحه اصلی را نمی‌دهند.)</p></div></div>
+          <div class="step"><div class="n">۲</div><div><b>دکمه اشتراک‌گذاری را بزن</b><p>پایین صفحه، مربع با فلش رو به بالا. اگر آن را نمی‌بینی، کمی به بالا اسکرول کن تا نوار Safari ظاهر شود.</p></div></div>
+          <div class="step"><div class="n">۳</div><div><b>Add to Home Screen</b><p>در منوی باز شده «Add to Home Screen» را انتخاب کن و در صفحه بعد «Add» را بزن.</p></div></div>
+          <div class="step"><div class="n">۴</div><div><b>از آیکون باز کن</b><p>آیکون دانشجویار روی صفحه اصلی می‌آید و تمام‌صفحه باز می‌شود. بعد از اولین باز شدن، بدون اینترنت هم کار می‌کند.</p></div></div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-androidweb">
+        <div class="steps">
+          <div class="step"><div class="n">۱</div><div><b>نسخه وب را در Chrome باز کن</b><p>نشانی نسخه وب را در Chrome گوشی باز کن.</p></div></div>
+          <div class="step"><div class="n">۲</div><div><b>نصب کن</b><p>منوی سه‌نقطه → «Install app» یا «Add to Home screen». آیکون روی صفحه اصلی اضافه می‌شود.</p></div></div>
+          <div class="step"><div class="n">۳</div><div><b>آفلاین کار می‌کند</b><p>سرویس‌ورکر کل برنامه (شامل موتور گرافیک و پایگاه‌داده) را کش می‌کند؛ اینترنت لازم نیست.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USAGE -->
+  <section id="usage">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">شروع سریع</span>
+        <h2>اولین نیم‌ساعت با دانشجویار</h2>
+        <p class="sub">مسیر پیشنهادی برای این‌که از همان روز اول به برنامه وابسته شوی.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card reveal"><h3 style="margin-top:0">۱. هویت تحصیلی</h3><p>نام، رشته و شماره دانشجویی ۱۴ رقمی. صفرهای ابتدایی شماره حفظ می‌شود و شماره دقیقاً ۱۴ رقم اعتبارسنجی می‌شود.</p></div>
+        <div class="card reveal d1"><h3 style="margin-top:0">۲. چارت و ترم فعال</h3><p>چارت رشته‌ات را انتخاب کن (۸ چارت آماده) و ترم جاری را با تاریخ شمسی بساز. یک ترم همیشه فعال است.</p></div>
+        <div class="card reveal"><h3 style="margin-top:0">۳. دروس این ترم</h3><p>دروس را از چارت اضافه کن تا پیش‌نیازها، واحدها و اتصال به نمرات و حضور و غیاب خودکار ساخته شود.</p></div>
+        <div class="card reveal d1"><h3 style="margin-top:0">۴. برنامه هفتگی</h3><p>ساعت و مکان هر جلسه را وارد کن؛ تداخل‌ها همان‌جا هشدار داده می‌شوند و هفته فرد/زوج ثبت می‌شود.</p></div>
+        <div class="card reveal"><h3 style="margin-top:0">۵. تمرین و امتحان</h3><p>کارهای هر درس را با مهلت و اولویت ثبت کن تا صفحه اصلی همیشه «کار بعدی» را نشان دهد.</p></div>
+        <div class="card reveal d1"><h3 style="margin-top:0">۶. پشتیبان بگیر</h3><p>از تنظیمات یک فایل JSON بگیر. با همان فایل می‌توانی روی گوشی جدید یا نسخه وب ادامه بدهی.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">پرسش‌های پرتکرار</span>
+        <h2>چیزهایی که خوب است بدانی</h2>
+      </div>
+      <div class="reveal">
+        <details open>
+          <summary>داده‌های من کجا ذخیره می‌شود؟</summary>
+          <p>کاملاً روی دستگاه خودت. در اندروید در پایگاه‌داده محلی برنامه و در نسخه وب در IndexedDB مرورگر
+          (SQLite WASM). هیچ سروری، حساب کاربری یا ارسال داده‌ای وجود ندارد.</p>
+        </details>
+        <details>
+          <summary>نسخه وب و اندروید داده مشترک دارند؟</summary>
+          <p>نه، هر کدام فضای ذخیره‌سازی خودشان را دارند. برای انتقال، از تنظیمات فایل پشتیبان JSON بگیر و
+          در دستگاه دیگر بازیابی کن. ساختار پشتیبان پیش از هر بازنویسی اعتبارسنجی می‌شود.</p>
+        </details>
+        <details>
+          <summary>چرا فایل APK را از فروشگاه رسمی نمی‌گیرم؟</summary>
+          <p>برنامه در Google Play منتشر نشده است. فایل APK به‌صورت مستقیم از همین ریپو و با امضای کلید
+          انتشار عرضه می‌شود؛ می‌توانی اثر انگشت SHA-256 را با فایل دانلودشده مقایسه کنی.</p>
+        </details>
+        <details>
+          <summary>نسخه وب روی آیفون چقدر شبیه اپ است؟</summary>
+          <p>همان رابط کاربری فارسی و راست‌به‌چپ، همان امکانات و همان داده‌های محلی. بعد از «Add to Home Screen»
+          بدون نوار آدرس و تمام‌صفحه باز می‌شود و پس از اولین بار، آفلاین هم اجرا می‌شود.</p>
+        </details>
+        <details>
+          <summary>دانلود PDF کارنامه در آیفون کار می‌کند؟</summary>
+          <p>بله؛ فایل از طریق share sheet مرورگر ذخیره یا ارسال می‌شود. در اندروید مستقیم در پوشه Downloads
+          ذخیره می‌شود.</p>
+        </details>
+        <details>
+          <summary>به‌روزرسانی‌ها را از کجا دنبال کنم؟</summary>
+          <p>صفحه <a href="https://github.com/mhsnamini/daneshjooyar/releases" style="color:#8FD8FF">ریلیزها</a>
+          همیشه آخرین بیلد را دارد. نسخه وب هم با هر انتشار جدید خودش را به‌روز می‌کند.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>ترم بعدی را با نظم شروع کن</h2>
+        <p class="sub" style="margin:0 auto 6px">نصب در چند دقیقه، بدون ثبت‌نام و بدون اینترنت.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/mhsnamini/daneshjooyar/releases/latest/download/DaneshjooYar-Student.apk">دانلود APK اندروید</a>
+          <a class="btn btn-ghost" href="app/" data-web>باز کردن نسخه وب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>دانشجویار — همراه هوشمند زندگی تحصیلی · نسخه ۳.۱.۰</div>
+    <div class="foot-links">
+      <a href="https://github.com/mhsnamini/daneshjooyar/releases">ریلیزها</a>
+      <a href="app/">نسخه وب</a>
+      <a href="#install">راهنمای نصب</a>
+      <a href="#faq">پرسش‌ها</a>
+    </div>
+  </div>
+</footer>
+
+<a class="to-top" id="toTop" href="#top" aria-label="بازگشت به بالا">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress + sticky nav + back-to-top */
+  var bar = document.getElementById('bar'), nav = document.getElementById('nav'),
+      top = document.getElementById('toTop');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+    nav.classList.toggle('solid', (h.scrollTop || document.body.scrollTop) > 12);
+    top.classList.toggle('show', (h.scrollTop || document.body.scrollTop) > 600);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* counters */
+  var fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  function faNum(n){ return String(n).replace(/\d/g, function(d){ return fa[+d]; }); }
+  function animate(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = faNum(target) + suffix; return; }
+    var start = performance.now(), dur = 1400;
+    function tick(now){
+      var t = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = faNum(Math.round(target * eased)) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var nums = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { animate(e.target); io2.unobserve(e.target); }
+      });
+    }, { threshold: .5 });
+    nums.forEach(function(el){ io2.observe(el); });
+  } else {
+    nums.forEach(animate);
+  }
+
+  /* install tabs */
+  var tabs = document.querySelectorAll('.tab');
+  var panels = {
+    android: document.getElementById('panel-android'),
+    ios: document.getElementById('panel-ios'),
+    androidweb: document.getElementById('panel-androidweb')
+  };
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute('data-tab');
+      tabs.forEach(function(t){ t.classList.remove('on'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('on'); tab.setAttribute('aria-selected', 'true');
+      Object.keys(panels).forEach(function(k){ panels[k].classList.toggle('on', k === key); });
+    });
+  });
+
+  /* subtle phone tilt */
+  var phone = document.getElementById('phone');
+  if (phone && !reduce && window.matchMedia('(hover:hover)').matches) {
+    var stage = phone.parentElement;
+    stage.addEventListener('mousemove', function(ev){
+      var r = stage.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5;
+      var y = (ev.clientY - r.top) / r.height - .5;
+      phone.style.animation = 'none';
+      phone.style.transform = 'rotateY(' + (x * 13).toFixed(2) + 'deg) rotateX(' + (-y * 11).toFixed(2) + 'deg)';
+    });
+    stage.addEventListener('mouseleave', function(){
+      phone.style.transform = '';
+      phone.style.animation = '';
+    });
+  }
+
+  /* detect iPhone/iPad to highlight the right install path */
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS) {
+    var iosTab = document.querySelector('.tab[data-tab="ios"]');
+    if (iosTab) iosTab.click();
+  }
+  if (isIOS && 'standalone' in navigator && navigator.standalone) {
+    document.querySelectorAll('[data-web]').forEach(function(a){ a.setAttribute('href', 'app/'); });
+  }
+
+  /* fill the APK checksum once the release metadata is known */
+  var sha = document.getElementById('sha');
+  if (sha) {
+    fetch('https://api.github.com/repos/mhsnamini/daneshjooyar/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rel){
+        if (!rel) throw new Error('no release');
+        var body = rel.body || '';
+        var m = body.match(/[a-f0-9]{64}/i);
+        var asset = (rel.assets || []).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
+        var size = asset ? (asset.size / 1048576).toFixed(1) + ' مگابایت' : '';
+        sha.textContent = (m ? m[0] : 'مراجعه به صفحه ریلیزها') + (size ? '  •  ' + size : '');
+      })
+      .catch(function(){ sha.textContent = 'مراجعه به صفحه ریلیزها'; });
+  }
+})();
+</script>
+</body>
+</html>
