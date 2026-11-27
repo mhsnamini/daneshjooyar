@@ -31,7 +31,7 @@
     --font:"Vazirmatn","IRANYekan","IRANYekanX","Segoe UI",Tahoma,Arial,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;overflow-x:clip}
+  html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -42,6 +42,7 @@
     background:var(--navy);
     color:var(--ink);
     line-height:1.85;
+    overflow-x:hidden;
     overflow-x:clip;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
