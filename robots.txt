@@ -1,0 +1,7 @@
+# robots.txt for the DaneshjooYar distribution site.
+# The compiled web app is provided for end users only, not for indexing,
+# mirroring or re-publication. The landing page is indexable.
+User-agent: *
+Allow: /daneshjooyar/
+Disallow: /daneshjooyar/app/
+Disallow: /daneshjooyar/assets/

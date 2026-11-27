@@ -20,6 +20,16 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="دانشجویار - دانشجو؛ همراه هوشمند زندگی تحصیلی. چارت آموزشی، برنامه هفتگی، نمرات، حضور و غیاب، تقویم شمسی و همه ابزارهای دانشجو در یک برنامه آفلاین.">
   <meta name="theme-color" content="#0D47A1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="copyright" content="© 2025–2026 Mohsen Amini — All rights reserved">
+  <!--
+    © 2025–2026 Mohsen Amini (محسن امینی). All rights reserved.
+    DaneshjooYar is proprietary software. This compiled bundle is licensed only
+    for personal, non-commercial use through the official site
+    https://mhsnamini.github.io/daneshjooyar/app/ . Copying, re-hosting,
+    redistribution, reverse engineering or commercial use is prohibited and
+    terminates the licence. See the LICENSE file in the repository root.
+  -->
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -62,6 +72,9 @@
       var host = location.hostname;
       if (location.protocol !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
       window.addEventListener('load', function () {
+        // A blocked (re-hosted or framed) copy must not install its worker and
+        // must not serve the app offline from a foreign origin.
+        if (window.__DJY_BLOCKED__) return;
         fetch('pwa-assets.json', { method: 'HEAD' })
           .then(function (response) {
             if (!response.ok) return;

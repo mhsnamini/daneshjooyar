@@ -1,0 +1,71 @@
+DaneshjooYar — Copyright and Terms of Use
+==========================================
+
+© 2025–2026 Mohsen Amini (محسن امینی). All rights reserved.
+
+DaneshjooYar (دانشجویار) — including its application source code, the compiled
+web bundle, the Android APK, the user interface, screen designs, icons, custom
+fonts, texts, images, documentation, name and logo — is the exclusive property
+of Mohsen Amini and is protected by copyright law (Berne Convention) and by
+Iranian copyright and software-protection statutes.
+
+OFFICIAL DISTRIBUTION CHANNELS
+------------------------------
+- Landing page : https://mhsnamini.github.io/daneshjooyar/
+- Web version  : https://mhsnamini.github.io/daneshjooyar/app/
+- Android APK  : https://github.com/mhsnamini/daneshjooyar/releases/latest/download/DaneshjooYar-Student.apk
+
+Any other copy, mirror, download link or store listing is NOT authorized.
+
+PERMITTED USE
+-------------
+You may install the official APK and use the official web version for your own
+personal, non-commercial academic use, and install the web version on your own
+device's home screen.
+
+PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION
+-------------------------------------------
+- Copying, publishing, redistributing, selling, renting or sublicensing the
+  application or any part of it.
+- Re-hosting the APK or the web bundle on any other domain, server, app store,
+  code repository or file-sharing service.
+- Reverse engineering, decompiling, disassembling, extracting code or assets,
+  or attempting to obtain the source code.
+- Creating derivative works, modified builds, patches or using any part of the
+  application in another product.
+- Removing or altering copyright notices, the brand or this notice.
+- Using the name "DaneshjooYar" / "دانشجویار" or its logo in a way that
+  suggests affiliation or endorsement.
+- Circumventing technical restrictions, including the domain lock that keeps
+  the web version running only on the official site.
+
+The specific expression of the product idea — its code, architecture, data
+structures, wording, naming, screen designs, animations, icons and
+documentation — is protected. Copying those elements without written
+permission is copyright infringement.
+
+THIRD-PARTY COMPONENTS
+----------------------
+The bundle includes open-source components (Flutter, Dart packages) that remain
+under their own licenses. See `assets/NOTICES` inside the web bundle. This
+notice does not restrict those licenses.
+
+NO WARRANTY
+-----------
+The software is provided "as is", without warranty of any kind. The author is
+not liable for any damages arising from its use. Your data stays on your own
+device; keeping backups is your responsibility.
+
+TERMINATION
+-----------
+Any breach of the license terminates your permission to use the software and
+you must delete all copies. Termination does not waive the author's legal
+rights.
+
+GOVERNING LAW
+-------------
+Iranian law governs. The author may additionally pursue remedies in other
+jurisdictions, including copyright complaints and takedown requests to hosting
+providers (GitHub, app stores, ISPs, search engines).
+
+Full binding license: see the LICENSE file in this repository.
