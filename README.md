@@ -29,7 +29,7 @@
 فایل مستقل APK — بدون فروشگاه، بدون ثبت‌نام.
 
 <a href="https://github.com/mhsnamini/daneshjooyar/releases/latest/download/DaneshjooYar-Student.apk">
-  <img src="https://img.shields.io/badge/دانلود_APK_اندروید-73MB-1E88E5?style=for-the-badge&logo=android&logoColor=white" alt="دانلود APK">
+  <img src="https://img.shields.io/badge/دانلود_APK_اندروید-68MB-1E88E5?style=for-the-badge&logo=android&logoColor=white" alt="دانلود APK">
 </a>
 
 </td>
